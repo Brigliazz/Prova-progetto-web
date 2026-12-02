@@ -19,18 +19,17 @@ app.use((err, req, res, next) => {
     res.status(500).json({ error: 'Errore del server' });
 });
 
-// Prima ci si collega al database, poi si accettano richieste
-async function startServer() {
-    try {
-        await connectToMongoDB();
-    } catch (err) {
-        logError('Impossibile collegarsi a MongoDB:', err.message);
-        process.exit(1);
-    }
-
-    app.listen(env.PORT, () => {
-        console.log(`Interventions service avviato su http://localhost:${env.PORT}`);
+// Se il database non risponde il server resta attivo (le API rispondono 500) e riprova ogni 30 secondi,
+// invece di terminare il processo: su Vercel un process.exit farebbe fallire la funzione all'avvio.
+function connectWithRetry() {
+    connectToMongoDB().catch((err) => {
+        logError('Impossibile collegarsi a MongoDB, nuovo tentativo tra 30 secondi:', err.message);
+        setTimeout(connectWithRetry, 30000).unref();
     });
 }
 
-startServer();
+connectWithRetry();
+
+app.listen(env.PORT, () => {
+    console.log(`Interventions service avviato su http://localhost:${env.PORT}`);
+});

@@ -32,18 +32,17 @@ app.use(passport.session());
 
 app.use("/", googleAuthRoutes);
 
-// Prima ci si collega al database, poi si accettano richieste
-async function startServer() {
-  try {
-    await connectToMongoDB();
-  } catch (err) {
-    console.error("Impossibile collegarsi a MongoDB:", err.message);
-    process.exit(1);
-  }
-
-  app.listen(env.AUTH_PORT, () => {
-    console.log(`Auth Server avviato su http://localhost:${env.AUTH_PORT}`);
+// Se il database non risponde il server resta attivo (il login fallisce) e riprova ogni 30 secondi,
+// invece di terminare il processo: su Vercel un process.exit farebbe fallire la funzione all'avvio.
+function connectWithRetry() {
+  connectToMongoDB().catch((err) => {
+    console.error("Impossibile collegarsi a MongoDB, nuovo tentativo tra 30 secondi:", err.message);
+    setTimeout(connectWithRetry, 30000).unref();
   });
 }
 
-startServer();
+connectWithRetry();
+
+app.listen(env.AUTH_PORT, () => {
+  console.log(`Auth Server avviato su http://localhost:${env.AUTH_PORT}`);
+});
