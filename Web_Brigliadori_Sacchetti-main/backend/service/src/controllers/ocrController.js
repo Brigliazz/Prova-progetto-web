@@ -2,6 +2,7 @@ const { createWorker } = require('tesseract.js');
 const { uploadToCloudinary } = require('../../config/cloudinary');
 const { parseReceipt } = require('../utils/receiptParser');
 const fs = require('fs');
+const paths = require('../../config/path');
 
 exports.scanReceipt = async (req, res) => {
     let worker;
@@ -15,6 +16,7 @@ exports.scanReceipt = async (req, res) => {
 
         // 2. OCR con Tesseract sul file locale (ancora presente sul disco)
         worker = await createWorker('ita', 1, {
+            cachePath: paths.TESSERACT_CACHE_PATH,
             logger: () => {}
         });
 

@@ -11,7 +11,7 @@ router.get("/", (req, res) => {
 
 // LOGIN
 router.get("/login", (req, res) => {
-    res.sendFile(path.join(paths.PUBLIC_PATH, "login.html"));
+    res.sendFile(path.join(paths.PUBLIC_PATH, "Login.html"));
 });
 
 module.exports = router;

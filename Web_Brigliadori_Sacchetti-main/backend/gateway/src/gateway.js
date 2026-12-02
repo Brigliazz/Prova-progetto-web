@@ -1,8 +1,8 @@
 const express = require("express");
 const config = require("../config/env");
 
-const authProxy = require("../proxies/authProxies");
-const serviceProxy = require("../proxies/serviceProxies");
+const authProxy = require("../proxies/authproxies");
+const serviceProxy = require("../proxies/serviceproxies");
 const interventionsProxy = require("../proxies/interventionsproxies");
 const { requireAuthApi, requirePage } = require("../middleware/auth");
 

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "gateway": {
+      "root": "Web_Brigliadori_Sacchetti-main/backend/gateway",
+      "framework": "express",
+      "entrypoint": "src/gateway.js",
+      "devCommand": "node src/gateway.js",
+      "bindings": [
+        { "type": "service", "service": "auth-service", "format": "url", "env": "AUTH_SERVICE_URL" },
+        { "type": "service", "service": "service", "format": "url", "env": "SERVICE_URL" },
+        { "type": "service", "service": "interventions-service", "format": "url", "env": "INTERVENTIONS_SERVICE_URL" }
+      ]
+    },
+    "auth-service": {
+      "root": "Web_Brigliadori_Sacchetti-main/backend/auth-service",
+      "framework": "express",
+      "entrypoint": "src/authserver.js",
+      "devCommand": "node src/authserver.js"
+    },
+    "service": {
+      "root": "Web_Brigliadori_Sacchetti-main/backend/service",
+      "framework": "express",
+      "entrypoint": "src/server.js"
+    },
+    "interventions-service": {
+      "root": "Web_Brigliadori_Sacchetti-main/backend/interventions-service",
+      "framework": "express",
+      "entrypoint": "src/server.js"
+    }
+  },
+  "rewrites": [
+    { "source": "/(.*)", "destination": { "service": "gateway" } }
+  ]
+}
