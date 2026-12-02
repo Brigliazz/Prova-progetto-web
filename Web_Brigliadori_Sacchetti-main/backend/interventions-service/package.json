@@ -1,0 +1,13 @@
+{
+  "name": "interventions-service",
+  "version": "1.0.0",
+  "description": "Registro interventi di HomeLog",
+  "license": "ISC",
+  "type": "commonjs",
+  "main": "src/server.js",
+  "dependencies": {
+    "dotenv": "^18.0.9",
+    "express": "^5.3.0",
+    "mongodb": "^7.9.1"
+  }
+}

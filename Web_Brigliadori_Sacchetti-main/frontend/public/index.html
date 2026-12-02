@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeLog - Gestione Asset Casa</title>
+    <link rel="stylesheet" href="/api/v1/css/dashboard.css">
+    <link rel="stylesheet" href="/api/v1/css/navbar.css">
+    <link rel="stylesheet" href="/api/v1/css/footer.css">
+</head>
+<body>
+
+    <!-- Navbar Container -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Banner Allerte -->
+    <div id="alertBanner" style="display:none;">
+        ⚠️ <strong>ALLERTA SCADENZE:</strong> I seguenti beni hanno la garanzia in scadenza:
+        <ul id="alertList"></ul>
+    </div>
+
+    <div class="grid-container">
+        <!-- Pannello Sinistro: Inserimento & OCR -->
+        <div class="panel">
+            <h2>Nuovo Inserimento</h2>
+            
+            <form id="assetForm">
+                <div class="form-group">
+                    <label>Nome Prodotto</label>
+                    <input type="text" id="name" placeholder="es. Lavatrice, Caldaia" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Marca / Produttore</label>
+                    <input type="text" id="brand" placeholder="es. Bosch, Riello">
+                </div>
+
+                <!-- MODIFICA 1: Campo Categoria Aggiunto -->
+                <div class="form-group">
+                    <label>Categoria</label>
+                    <select id="category" style="width:100%; background:#121417; color:var(--text-main); border:1px solid var(--border-color); padding:12px; border-radius:4px;">
+                        <option value="Elettrodomestici">Elettrodomestici</option>
+                        <option value="Impianti">Impianti & Caldaie</option>
+                        <option value="Elettronica">Elettronica / PC</option>
+                        <option value="Veicoli">Veicoli / Auto / Moto</option>
+                        <option value="Altro">Altro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Data Acquisto</label>
+                    <input type="date" id="purchaseDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Prezzo (€)</label>
+                    <input type="number" id="price" min="0" step="0.01" placeholder="es. 499.90">
+                </div>
+
+                <div class="form-group">
+                    <label>Garanzia (Mesi)</label>
+                    <input type="number" id="warrantyMonths" value="24" min="0" required>
+                </div>
+
+                <div id="attachmentInfo" style="display:none; font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;"></div>
+
+                <button type="submit" class="btn-primary">Salva Scheda</button>
+            </form>
+
+            <div style="margin-top: 30px; border-top: 1px solid var(--border-color); padding-top: 20px;">
+                <h2>Scansione Rapida OCR</h2>
+                <div class="form-group">
+                    <label>Foto Scontrino / Fattura</label>
+                    <input type="file" id="receiptFile" accept="image/png,image/jpeg,image/webp,image/bmp,image/tiff">
+                </div>
+                <button type="button" id="scanBtn" onclick="uploadReceipt()" class="btn-secondary">⚡ Analisi Scontrino</button>
+            </div>
+        </div>
+
+        <!-- Pannello Destro: Inventario Attivo con Filtri -->
+        <div class="panel" id="archivio">
+            <h2>Inventario Attivo</h2>
+
+            <!-- MODIFICA 2: Barra di Ricerca e Filtri (Stato + Categoria) -->
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
+                <input type="text" id="searchInput" placeholder="🔍 Cerca per nome o marca..." oninput="filterAssets()">
+                
+                <div style="display: flex; gap: 10px;">
+                    <select id="filterSelect" onchange="filterAssets()" style="flex:1; background:#121417; color:var(--text-main); border:1px solid var(--border-color); padding:10px; border-radius:4px;">
+                        <option value="ALL">Tutti gli stati</option>
+                        <option value="ACTIVE">In Garanzia</option>
+                        <option value="EXPIRING">In Scadenza (30 gg)</option>
+                        <option value="EXPIRED">Garanzia Scaduta</option>
+                    </select>
+
+                    <select id="categoryFilterSelect" onchange="filterAssets()" style="flex:1; background:#121417; color:var(--text-main); border:1px solid var(--border-color); padding:10px; border-radius:4px;">
+                        <option value="ALL">Tutte le Categorie</option>
+                        <option value="Elettrodomestici">Elettrodomestici</option>
+                        <option value="Impianti">Impianti & Caldaie</option>
+                        <option value="Elettronica">Elettronica / PC</option>
+                        <option value="Veicoli">Veicoli</option>
+                        <option value="Altro">Altro</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="assetList" class="asset-list">
+                <!-- Le schede verranno inserite qui dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Container -->
+    <div id="footer-placeholder"></div>
+
+    <script src="/api/v1/js/navbar.js"></script>
+    <script src="/api/v1/js/dashboard.js"></script>
+    <script src="/api/v1/js/footer.js"></script>
+</body>
+</html>

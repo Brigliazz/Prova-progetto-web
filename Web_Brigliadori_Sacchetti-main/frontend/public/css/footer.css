@@ -1,0 +1,63 @@
+/* ==========================================================================
+   HomeLog - Footer Styles
+   ========================================================================== */
+
+.app-footer {
+    margin-top: 50px;
+    padding: 24px 16px;
+    border-top: 1px solid var(--border-color, #2e3440);
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer-info {
+    font-size: 0.85rem;
+    color: var(--text-muted, #8892b0);
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.footer-app {
+    color: var(--text-main, #e5e9f0);
+    font-weight: 700;
+}
+
+.footer-app span {
+    color: var(--accent-neon, #00ff88);
+    font-family: var(--font-mono, monospace);
+}
+
+.footer-dot {
+    color: var(--border-color, #2e3440);
+    user-select: none;
+}
+
+.footer-info strong {
+    color: var(--text-main, #e5e9f0);
+}
+
+.footer-badge {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8rem;
+    color: var(--accent-neon, #00ff88);
+    background: rgba(0, 255, 136, 0.1);
+    padding: 2px 7px;
+    border-radius: 3px;
+    border: 1px solid rgba(0, 255, 136, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .footer-info {
+        gap: 6px;
+        font-size: 0.8rem;
+    }
+}

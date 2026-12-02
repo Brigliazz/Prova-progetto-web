@@ -1,0 +1,108 @@
+/* ==========================================================================
+   HomeLog - Navbar Styles
+   ========================================================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card-bg, #1a1d24);
+    border: 1px solid var(--border-color, #2e3440);
+    padding: 14px 24px;
+    border-radius: 6px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Brand */
+.navbar-brand a {
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    color: var(--text-main, #e5e9f0);
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.navbar-brand a span {
+    color: var(--accent-neon, #00ff88);
+    font-family: var(--font-mono, monospace);
+}
+
+.navbar-brand a:hover {
+    opacity: 0.85;
+}
+
+/* Links di navigazione */
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.nav-link {
+    color: var(--text-muted, #8892b0);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link:hover {
+    color: var(--accent-neon, #00ff88);
+    background: rgba(0, 255, 136, 0.08);
+}
+
+/* Gestione Profilo */
+.navbar-profile {
+    display: flex;
+    align-items: center;
+}
+
+.nav-profile-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #121417;
+    border: 1px solid var(--border-color, #2e3440);
+    color: var(--text-main, #e5e9f0);
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+.nav-profile-btn:hover {
+    border-color: var(--accent-neon, #00ff88);
+    color: var(--accent-neon, #00ff88);
+    transform: translateY(-1px);
+}
+
+.profile-icon {
+    font-size: 0.95rem;
+}
+
+/* Responsive */
+@media (max-width: 680px) {
+    .navbar {
+        flex-direction: column;
+        gap: 14px;
+        padding: 16px;
+        text-align: center;
+    }
+
+    .navbar-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

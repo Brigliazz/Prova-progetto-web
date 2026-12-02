@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Interventi - HomeLog</title>
+    <link rel="stylesheet" href="/api/v1/css/dashboard.css">
+    <link rel="stylesheet" href="/api/v1/css/navbar.css">
+    <link rel="stylesheet" href="/api/v1/css/footer.css">
+    <link rel="stylesheet" href="/api/v1/css/interventi.css">
+</head>
+<body>
+
+    <!-- Navbar Container -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Riepilogo (calcolato sugli interventi mostrati) -->
+    <div class="summary-grid">
+        <div class="summary-card">
+            <div class="summary-label">Interventi</div>
+            <div class="summary-value" id="sumCount">0</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-label">Spesa totale</div>
+            <div class="summary-value" id="sumCost">0,00 €</div>
+        </div>
+    </div>
+
+    <div class="grid-container">
+        <!-- Pannello Sinistro: nuovo intervento / modifica -->
+        <div class="panel">
+            <h2 id="formTitle">Nuovo Intervento</h2>
+
+            <div id="editBanner" class="edit-banner">✎ Stai modificando un intervento esistente</div>
+
+            <!-- Esito del salvataggio: totale e, con "Mostra di più", il dettaglio -->
+            <div id="saveResult" class="save-result">
+                <div class="save-result-head">
+                    <span>✅ Intervento salvato</span>
+                    <button type="button" class="save-result-close" id="saveResultClose" title="Chiudi">✕</button>
+                </div>
+                <div class="save-result-total">
+                    <span>Prezzo totale</span>
+                    <strong id="saveResultTotal"></strong>
+                </div>
+                <button type="button" class="link-btn" id="saveResultToggle">Mostra di più</button>
+                <div id="saveResultDetails" class="breakdown" style="display:none;"></div>
+            </div>
+
+            <form id="interventionForm">
+                <div class="form-group">
+                    <label for="title">Titolo</label>
+                    <input type="text" id="title" maxlength="100" placeholder="es. Revisione annuale caldaia" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="area">Ambito</label>
+                    <div class="area-select-row">
+                        <select id="area" class="field-control"></select>
+                        <button type="button" class="btn-add-area" id="addAreaToggle" title="Crea un nuovo ambito">+ Nuovo</button>
+                    </div>
+                    <div class="new-area-row" id="newAreaRow">
+                        <input type="text" id="newAreaName" maxlength="30" placeholder="es. Barca, Ufficio, Cantina">
+                        <button type="button" class="btn-add-area" id="newAreaSave">Aggiungi</button>
+                        <button type="button" class="btn-add-area btn-add-area-cancel" id="newAreaCancel">Annulla</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="type">Tipo</label>
+                    <select id="type" class="field-control"></select>
+                </div>
+
+                <div class="form-group">
+                    <label>Beni collegati <span class="label-hint">(puoi sceglierne più di uno)</span></label>
+                    <div id="assetChecks" class="asset-checks">
+                        <p class="asset-checks-empty">Caricamento beni...</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Data intervento</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="cost">Costo (€)</label>
+                    <input type="number" id="cost" min="0" step="0.01" placeholder="0.00">
+                </div>
+
+                <div class="form-group">
+                    <label for="provider">Tecnico / Ditta</label>
+                    <input type="text" id="provider" maxlength="100" placeholder="es. Termoidraulica Rossi">
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Note</label>
+                    <textarea id="notes" class="field-control" maxlength="1000" placeholder="Cosa è stato fatto, ricambi usati, prossima scadenza..."></textarea>
+                    <div class="char-hint"><span id="notesCount">0</span>/1000</div>
+                </div>
+
+                <button type="submit" class="btn-primary" id="submitBtn">Registra Intervento</button>
+                <button type="button" class="btn-secondary btn-cancel" id="cancelEditBtn">Annulla modifica</button>
+                <div id="formMessage" class="form-message"></div>
+            </form>
+        </div>
+
+        <!-- Pannello Destro: registro con filtri -->
+        <div class="panel" id="registro">
+            <h2>Registro</h2>
+
+            <div class="area-tabs" id="areaTabs"></div>
+
+            <div class="filters">
+                <input type="text" id="searchInput" placeholder="🔍 Cerca per titolo, bene, ditta o note...">
+
+                <div class="filters-row">
+                    <select id="typeFilter" class="field-control">
+                        <option value="ALL">Tutti i tipi</option>
+                    </select>
+                    <select id="assetFilter" class="field-control">
+                        <option value="ALL">Tutti i beni</option>
+                        <option value="NONE">Senza bene collegato</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="interventionList" class="asset-list">
+                <!-- Le schede verranno inserite qui dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Container -->
+    <div id="footer-placeholder"></div>
+
+    <script src="/api/v1/js/navbar.js"></script>
+    <script src="/api/v1/js/interventi.js"></script>
+    <script src="/api/v1/js/footer.js"></script>
+</body>
+</html>
